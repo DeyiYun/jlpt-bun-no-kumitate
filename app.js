@@ -248,14 +248,8 @@
         }
       }
 
-      if (isStar) {
-        const starBadge = document.createElement("span");
-        starBadge.className = "slot-star-badge";
-        starBadge.textContent = "★";
-        slot.appendChild(starBadge);
-      }
-
       if (placedOptionIdx !== null) {
+        slot.draggable = !state.submitted;
         const numBadge = document.createElement("span");
         numBadge.className = "slot-num-badge";
         numBadge.textContent = String(placedOptionIdx);
@@ -264,6 +258,18 @@
         const textNode = document.createElement("span");
         textNode.textContent = q.options[placedOptionIdx - 1];
         slot.appendChild(textNode);
+
+        // Allow dragging placed answers between slots to swap/move
+        slot.addEventListener("dragstart", (e) => {
+          if (state.submitted) return;
+          state.draggedOptionIndex = placedOptionIdx;
+          e.dataTransfer.setData("text/plain", String(placedOptionIdx));
+          e.dataTransfer.effectAllowed = "move";
+        });
+
+        slot.addEventListener("dragend", () => {
+          state.draggedOptionIndex = null;
+        });
       } else {
         const placeholder = document.createElement("span");
         placeholder.className = "slot-placeholder";
