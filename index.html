@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>文の組み立て — 日本語能力試験 N3 / N2</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800;900&family=Noto+Sans+JP:wght@500;700;900&family=Noto+Sans+TC:wght@500;700;900&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- ==================== MAIN MENU SCREEN ==================== -->
+    <main id="screen-menu" class="screen screen-menu active" aria-label="檢定遊戲主畫面">
+      <div class="menu-card">
+        <div class="menu-title-group">
+          <h1 class="outlined-title">文の組み立て</h1>
+          <p class="outlined-subtitle">日本語能力試験N3、N2</p>
+        </div>
+
+        <div class="level-selector" role="radiogroup" aria-label="選擇檢定級別">
+          <button
+            type="button"
+            class="level-option selected"
+            data-level="N3"
+            role="radio"
+            aria-checked="true"
+          >
+            <span class="level-text outlined-level">N3</span>
+            <svg
+              class="red-circle-svg"
+              viewBox="0 0 180 120"
+              aria-hidden="true"
+              focusable="false"
+            >
+              <path
+                class="red-circle-path"
+                d="M 102,12 C 138,10 166,30 166,58 C 166,89 136,108 92,108 C 46,108 18,86 22,55 C 25,28 54,15 88,16 C 110,16 126,20 132,24"
+                fill="none"
+                stroke="#f05a52"
+                stroke-width="5.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </button>
+
+          <button
+            type="button"
+            class="level-option"
+            data-level="N2"
+            role="radio"
+            aria-checked="false"
+          >
+            <span class="level-text outlined-level">N2</span>
+            <svg
+              class="red-circle-svg"
+              viewBox="0 0 180 120"
+              aria-hidden="true"
+              focusable="false"
+            >
+              <path
+                class="red-circle-path"
+                d="M 102,12 C 138,10 166,30 166,58 C 166,89 136,108 92,108 C 46,108 18,86 22,55 C 25,28 54,15 88,16 C 110,16 126,20 132,24"
+                fill="none"
+                stroke="#f05a52"
+                stroke-width="5.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </button>
+        </div>
+
+        <p class="outlined-note">（毎回10題となります。）</p>
+
+        <button type="button" id="btn-start" class="btn-start">
+          開始遊戲
+        </button>
+      </div>
+    </main>
+
+    <!-- ==================== QUIZ SCREEN ==================== -->
+    <main id="screen-quiz" class="screen screen-quiz" aria-label="測驗進行畫面" hidden>
+      <header class="quiz-topbar">
+        <button type="button" id="btn-home" class="btn-topbar" title="返回主畫面">
+          ← 主畫面
+        </button>
+
+        <div class="progress-wrapper">
+          <div class="progress-info">
+            <span id="badge-level" class="level-badge">N3</span>
+            <span id="progress-text" class="progress-text">已完成 0/10 題</span>
+          </div>
+          <div class="progress-track" aria-hidden="true">
+            <div id="progress-fill" class="progress-fill" style="width: 0%"></div>
+          </div>
+        </div>
+
+        <button
+          type="button"
+          id="btn-sound"
+          class="btn-topbar btn-sound"
+          aria-pressed="true"
+          title="切換音效"
+        >
+          🔊
+        </button>
+      </header>
+
+      <section class="quiz-container">
+        <div class="question-card">
+          <div class="question-header">
+            <span id="question-number" class="question-number">第 1 題</span>
+            <span class="question-hint">請依序填入正確的語句，組成完整句子</span>
+          </div>
+
+          <!-- Sentence with interactive blank slots -->
+          <div id="sentence-area" class="sentence-area" aria-live="polite"></div>
+
+          <!-- Option bank (4 tiles) -->
+          <div class="options-section">
+            <p class="options-label">選項（點擊或拖曳至空格中，點擊已填空格可移除）</p>
+            <div id="options-grid" class="options-grid"></div>
+          </div>
+
+          <!-- Action buttons before submit -->
+          <div id="quiz-actions" class="quiz-actions">
+            <button type="button" id="btn-clear" class="btn-secondary">
+              清除重排
+            </button>
+            <button type="button" id="btn-submit" class="btn-primary" disabled>
+              送出答案
+            </button>
+          </div>
+        </div>
+
+        <!-- Post-submit feedback & explanation card (hidden until submitted) -->
+        <section id="result-panel" class="result-panel" hidden aria-live="polite">
+          <div id="result-banner" class="result-banner">
+            <span id="result-icon" class="result-icon"></span>
+            <div class="result-banner-text">
+              <strong id="result-title">答對了！</strong>
+              <span id="result-meta">正確順序：3 → 1 → 2 → 4 ／ ★ 答案：1. ならない</span>
+            </div>
+          </div>
+
+          <div class="explanation-grid">
+            <div class="explain-block">
+              <div class="explain-label">標註假名的漢字完整句子</div>
+              <div id="explain-sentence" class="explain-sentence"></div>
+            </div>
+
+            <div class="explain-block">
+              <div class="explain-label">完整句子翻譯</div>
+              <div id="explain-translation" class="explain-translation"></div>
+            </div>
+
+            <div class="explain-block explain-block-inline">
+              <div class="explain-label">文法句型</div>
+              <div id="explain-grammar" class="grammar-pill"></div>
+            </div>
+          </div>
+
+          <div class="next-action-row">
+            <button type="button" id="btn-next" class="btn-next">
+              下一題 →
+            </button>
+          </div>
+        </section>
+      </section>
+    </main>
+
+    <!-- ==================== SUMMARY SCREEN ==================== -->
+    <main id="screen-summary" class="screen screen-summary" aria-label="測驗成績總覽" hidden>
+      <div class="summary-card">
+        <div class="summary-header">
+          <span id="summary-level-badge" class="level-badge level-badge-lg">N3</span>
+          <h2 class="summary-title">練習完成！</h2>
+          <p id="summary-comment" class="summary-comment">做得很好，繼續保持！</p>
+        </div>
+
+        <div class="score-ring-box">
+          <div class="score-big">
+            <span id="summary-score">0</span><span class="score-denom"> / 10</span>
+          </div>
+          <div id="summary-accuracy" class="score-accuracy">正確率 0%</div>
+        </div>
+
+        <div class="summary-actions">
+          <button type="button" id="btn-retry" class="btn-primary">
+            再玩一次（隨機 10 題）
+          </button>
+          <button type="button" id="btn-summary-home" class="btn-secondary">
+            回主畫面
+          </button>
+        </div>
+
+        <div class="review-section">
+          <h3 class="review-heading">本次作答回顧</h3>
+          <div id="review-list" class="review-list"></div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="questions-data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
