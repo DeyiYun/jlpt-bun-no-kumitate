@@ -13,6 +13,9 @@
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
+  <!-- Floating hand-drawn background doodles -->
+  <div id="bg-doodles" class="bg-doodles" aria-hidden="true"></div>
+
   <div class="app-shell">
     <!-- ==================== MAIN MENU SCREEN ==================== -->
     <main id="screen-menu" class="screen screen-menu active" aria-label="檢定遊戲主畫面">
@@ -23,60 +26,69 @@
         </div>
 
         <div class="level-selector" role="radiogroup" aria-label="選擇檢定級別">
-          <button
-            type="button"
-            class="level-option selected"
-            data-level="N3"
-            role="radio"
-            aria-checked="true"
-          >
-            <span class="level-text outlined-level">N3</span>
-            <svg
-              class="red-circle-svg"
-              viewBox="0 0 180 120"
-              aria-hidden="true"
-              focusable="false"
+          <div class="level-col">
+            <button
+              type="button"
+              class="level-option selected"
+              data-level="N3"
+              role="radio"
+              aria-checked="true"
             >
-              <path
-                class="red-circle-path"
-                d="M 102,12 C 138,10 166,30 166,58 C 166,89 136,108 92,108 C 46,108 18,86 22,55 C 25,28 54,15 88,16 C 110,16 126,20 132,24"
-                fill="none"
-                stroke="#f05a52"
-                stroke-width="5.5"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-              />
-            </svg>
-          </button>
+              <span class="level-text outlined-level">N3</span>
+              <svg
+                class="red-circle-svg"
+                viewBox="0 0 180 120"
+                aria-hidden="true"
+                focusable="false"
+              >
+                <path
+                  class="red-circle-path"
+                  d="M 102,12 C 138,10 166,30 166,58 C 166,89 136,108 92,108 C 46,108 18,86 22,55 C 25,28 54,15 88,16 C 110,16 126,20 132,24"
+                  fill="none"
+                  stroke="#f05a52"
+                  stroke-width="5.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </button>
+            <p class="level-desc">對應N3文法問題2</p>
+          </div>
 
-          <button
-            type="button"
-            class="level-option"
-            data-level="N2"
-            role="radio"
-            aria-checked="false"
-          >
-            <span class="level-text outlined-level">N2</span>
-            <svg
-              class="red-circle-svg"
-              viewBox="0 0 180 120"
-              aria-hidden="true"
-              focusable="false"
+          <div class="level-col">
+            <button
+              type="button"
+              class="level-option"
+              data-level="N2"
+              role="radio"
+              aria-checked="false"
             >
-              <path
-                class="red-circle-path"
-                d="M 102,12 C 138,10 166,30 166,58 C 166,89 136,108 92,108 C 46,108 18,86 22,55 C 25,28 54,15 88,16 C 110,16 126,20 132,24"
-                fill="none"
-                stroke="#f05a52"
-                stroke-width="5.5"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-              />
-            </svg>
-          </button>
+              <span class="level-text outlined-level">N2</span>
+              <svg
+                class="red-circle-svg"
+                viewBox="0 0 180 120"
+                aria-hidden="true"
+                focusable="false"
+              >
+                <path
+                  class="red-circle-path"
+                  d="M 102,12 C 138,10 166,30 166,58 C 166,89 136,108 92,108 C 46,108 18,86 22,55 C 25,28 54,15 88,16 C 110,16 126,20 132,24"
+                  fill="none"
+                  stroke="#f05a52"
+                  stroke-width="5.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </button>
+            <p class="level-desc">對應N2文法問題8</p>
+          </div>
         </div>
 
-        <p class="outlined-note">（毎回10題となります。）</p>
+        <div class="menu-note-group">
+          <p class="outlined-note">（毎回10題となります。）</p>
+          <p id="total-bank-count" class="outlined-count">總題庫：共400題</p>
+        </div>
 
         <button type="button" id="btn-start" class="btn-start">
           開始遊戲
