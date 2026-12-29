@@ -42,9 +42,79 @@ body {
 }
 
 .app-shell {
+  position: relative;
+  z-index: 1;
   min-height: 100vh;
   display: flex;
   flex-direction: column;
+}
+
+/* ==================== FLOATING BACKGROUND DOODLES ==================== */
+.bg-doodles {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  user-select: none;
+}
+
+.doodle-track {
+  position: absolute;
+  left: 0;
+  will-change: transform;
+  animation-name: driftLeft;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+.doodle-spin {
+  display: block;
+  will-change: transform;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+.doodle-spin.cw {
+  animation-name: spinCW;
+}
+
+.doodle-spin.ccw {
+  animation-name: spinCCW;
+}
+
+.doodle-spin svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+@keyframes driftLeft {
+  from {
+    transform: translateX(calc(100vw + 160px));
+  }
+  to {
+    transform: translateX(-240px);
+  }
+}
+
+@keyframes spinCW {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes spinCCW {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(-360deg);
+  }
 }
 
 /* ==================== MAIN MENU (matches uploaded mockup) ==================== */
@@ -54,7 +124,7 @@ body {
   align-items: center;
   justify-content: center;
   padding: 32px 20px;
-  background: var(--bg-aqua);
+  background: transparent;
 }
 
 .menu-card {
@@ -98,10 +168,46 @@ body {
 
 .level-selector {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   justify-content: center;
-  gap: clamp(48px, 10vw, 112px);
-  margin: 8px 0;
+  gap: clamp(32px, 8vw, 96px);
+  margin: 4px 0;
+}
+
+.level-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.level-desc {
+  font-family: var(--font-round);
+  font-weight: 800;
+  font-size: clamp(0.95rem, 1.9vw, 1.15rem);
+  color: #ffffff;
+  -webkit-text-stroke: 0.9px #3b4b52;
+  paint-order: stroke fill;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+
+.menu-note-group {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  margin-top: -12px;
+}
+
+.outlined-count {
+  font-family: var(--font-round);
+  font-weight: 800;
+  font-size: clamp(1rem, 2vw, 1.25rem);
+  letter-spacing: 0.06em;
+  color: #ffffff;
+  -webkit-text-stroke: 1px #3b4b52;
+  paint-order: stroke fill;
 }
 
 .level-option {
